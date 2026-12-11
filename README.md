@@ -21,7 +21,7 @@ Web estática (HTML/CSS/JavaScript) e CLI TypeScript (Node 24+), com módulo cri
 - HTTPS habilitado para uso da Web Crypto API.
 - Navegador moderno para acesso à aplicação.
 - Não exige Python, Node.js, servidor próprio, Docker ou banco de dados em produção.
-- Publicação ativa via GitHub Actions (`.github/workflows/pages.yml`) em https://wsoubar.github.io/crypt-it/ — cada push na `main` atualiza o site. Domínio personalizado não configurado. No plano gratuito, o Pages exige repositório público.
+- Publicação ativa via GitHub Actions (`.github/workflows/pages.yml`) em https://crypt-it.wsoubar.com.br/ (também acessível em https://wsoubar.github.io/crypt-it/) — cada push na `main` atualiza o site. No plano gratuito, o Pages exige repositório público.
 
 ### Testes
 - Testes unitários e de interface simulada: Node.js 24+.
