@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {encrypt,decrypt} from '../web/crypto.mjs';
+const pw='senha de teste aleatória 12345';
+test('roundtrip UTF-8, espaços, BOM',async()=>{const t='\uFEFF  Olá 🔐\n日本語\r\n ';assert.equal(await decrypt(await encrypt(t,pw),pw),t);});
+test('salt e nonce novos',async()=>{const a=await encrypt('texto',pw),b=await encrypt('texto',pw);assert.notEqual(a,b);const x=Buffer.from(a.slice(9),'base64'),y=Buffer.from(b.slice(9),'base64');assert.notDeepEqual(x.subarray(0,16),y.subarray(0,16));assert.notDeepEqual(x.subarray(16,28),y.subarray(16,28));});
+test('senha errada',async()=>{await assert.rejects(decrypt(await encrypt('texto',pw),'senha errada'),/Senha incorreta/);});
+test('adulteração em salt, nonce, ciphertext e tag',async()=>{const a=Buffer.from((await encrypt('texto',pw)).slice(9),'base64');for(const i of [0,16,28,a.length-1]){const b=Buffer.from(a);b[i]^=1;await assert.rejects(decrypt('CRYPT:v1:'+b.toString('base64'),pw));}});
+test('formato e versão inválidos',async()=>{for(const v of ['abc','CRYPT:v2:AAAA','CRYPT:v1:====','CRYPT:v1:AAAA'])await assert.rejects(decrypt(v,pw));});
+test('limites e senha curta',async()=>{await assert.rejects(encrypt('',pw));await assert.rejects(encrypt('x'.repeat(48001),pw));await assert.rejects(encrypt('x','123'));});
+test('limite máximo',async()=>{const t='x'.repeat(48000);assert.equal(await decrypt(await encrypt(t,pw),pw),t);});

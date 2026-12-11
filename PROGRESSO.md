@@ -1,0 +1,12 @@
+# Progresso — v0.1
+- [x] Arquitetura e formato v1
+- [x] Módulo criptográfico compartilhado
+- [x] Interface web responsiva
+- [x] CLI TypeScript
+- [x] Testes unitários e fluxo de interface simulado: 8 aprovados
+- [x] Teste de terminal interativo e interoperabilidade com módulo compartilhado
+- [x] Documentação de uso e segurança
+- [ ] Teste em navegador real: Chromium instalado sem binário funcional no ambiente.
+- [ ] Validação em Galaxy S23 e Windows: não realizada.
+- [ ] Auditoria externa: não realizada.
+- [ ] Publicação GitHub Pages: não solicitada.
