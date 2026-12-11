@@ -70,6 +70,7 @@ CRYPT:v1:<Base64(salt || nonce || ciphertext || tag)>
 - AES-256-GCM: tag de autenticação de 128 bits, AAD ASCII CRYPT:v1:.
 - Parâmetros fixos associados à versão v1; não serão alterados em futuras versões do formato.
 - O nome de exibição do app é Crypt:It, mas o prefixo `CRYPT:v1:` é o identificador do formato: blocos gerados continuam válidos independentemente da marca.
+- Privacidade por desenho: tudo é processado localmente no navegador — nenhum texto, senha ou metadado é enviado ou guardado; a única gravação local é a preferência de tema no localStorage. A própria página traz uma seção "Sobre, privacidade e segurança" com estes avisos.
 - Senha UTF-8, sensível a maiúsculas e espaços, sem normalização Unicode; nenhuma chave é persistida.
 - O Base64 é apenas transporte, não criptografia.
 - A senha precisa de 12 caracteres no mínimo, mas recomenda-se seis ou mais palavras escolhidas de forma realmente aleatória. Uma senha fraca continua vulnerável a tentativas offline.

@@ -10,6 +10,7 @@
 - [x] Tema claro/escuro (automático pelo sistema + botão manual persistido) e botão de mostrar/ocultar senha
 - [x] Layout sem rolagem: coluna fluida no mobile, duas colunas no desktop
 - [x] Rebranding para Crypt:It (título, logo e docs; prefixo de formato e nomes de arquivo mantidos)
+- [x] Seção "Sobre, privacidade e segurança" na página (details expansível): nenhum dado do usuário é guardado; localStorage só para o tema
 - [ ] Validação em Galaxy S23 e Windows: não realizada.
 - [ ] Auditoria externa: não realizada.
 - [x] Publicação GitHub Pages: site ativo em https://crypt-it.wsoubar.com.br/ (domínio personalizado + HTTPS) e https://wsoubar.github.io/crypt-it/, via workflow `.github/workflows/pages.yml`; exigiu tornar o repo público (plano gratuito não suporta Pages privado).

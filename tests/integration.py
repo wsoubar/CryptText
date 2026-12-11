@@ -55,6 +55,7 @@ with tempfile.TemporaryDirectory() as d:
             assert dp.evaluate('getComputedStyle(document.documentElement).backgroundColor')=='rgb(236, 236, 241)','tema manual claro não prevaleceu sobre o sistema'
             assert dp.evaluate("localStorage.getItem('crypttext-theme')")=='light','preferência de tema não foi salva'
             dp.reload();assert dp.evaluate('getComputedStyle(document.documentElement).backgroundColor')=='rgb(236, 236, 241)','tema manual não persistiu após reload'
+            dp.locator('details.about summary').click();assert 'localStorage' in dp.text_content('details.about'),'seção sobre/privacidade sem aviso de localStorage'
             dp.close()
             browser.close()
         cli('decrypt',d/'web-encrypted',d/'web-decrypted')
