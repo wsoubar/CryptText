@@ -1,0 +1,42 @@
+# CryptText 0.1
+Criptografia local de textos para guardar em Google Keep, Drive ou outro repositório.
+Web estática (HTML/CSS/JavaScript) e CLI TypeScript (Node 24+), com módulo criptográfico compartilhado. Sem dependências de execução adicionais.
+
+## Web
+Na raiz:
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web
+```
+Abra http://localhost:8080. Funciona sem internet com os arquivos locais. Não abra index.html via file:// (módulos podem ser bloqueados).
+Para GitHub Pages, publique o conteúdo da pasta web, em HTTPS. Não há service worker nesta versão; a versão hospedada requer carregamento da página antes do uso. Não há chamadas de API, telemetria ou armazenamento local intencional.
+Digite o texto, a senha mestra e sua confirmação, clique em criptografar e copie o bloco inteiro para Keep. Para recuperar, selecione Descriptografar, cole o bloco e informe a senha.
+
+## CLI
+```bash
+node cli/crypttext.ts --help
+node cli/crypttext.ts encrypt original.txt cifrado.txt
+node cli/crypttext.ts decrypt cifrado.txt recuperado.txt
+```
+A senha é pedida interativamente, sem eco. Não é aceita como argumento. O arquivo de saída deve ser novo (não há sobrescrita); se omitido, o resultado é escrito em stdout. Cuidado: arquivos de entrada/saída em texto claro, terminal, área de transferência, backups e histórico podem deixar dados expostos. Não usar em máquinas não confiáveis. Limite de 48.000 bytes UTF-8 por texto, além de eventuais limites do serviço de notas. Node 24 executa TypeScript nativamente; esta versão não inclui verificação estática de tipos.
+
+## Formato v1
+CRYPT:v1:<Base64(salt || nonce || ciphertext || tag)>
+- Salt aleatório: 16 bytes; nonce aleatório: 12 bytes.
+- PBKDF2-HMAC-SHA-256: 600.000 iterações, chave de 256 bits.
+- AES-256-GCM: tag de autenticação de 128 bits, AAD ASCII CRYPT:v1:.
+- Parâmetros fixos associados à versão v1; não serão alterados em futuras versões do formato.
+- Senha UTF-8, sensível a maiúsculas e espaços, sem normalização Unicode; nenhuma chave é persistida.
+- O Base64 é apenas transporte, não criptografia.
+- A senha precisa de 12 caracteres no mínimo, mas recomenda-se seis ou mais palavras escolhidas de forma realmente aleatória. Uma senha fraca continua vulnerável a tentativas offline.
+- O formato é próprio e documentado, não é OpenPGP. Mantenha cópia do projeto e dos textos cifrados. Sem senha não há recuperação.
+- Não use títulos sensíveis no Keep. As notas anteriores em texto aberto não são apagadas ou protegidas retroativamente.
+- A aplicação não elimina cópias feitas pelo navegador, extensões, sistema ou área de transferência; JavaScript não garante apagamento de memória. Para dados de alto risco, prefira uma ferramenta consolidada e auditada ou uma cópia local verificada. O código não passou por auditoria independente.
+- Hospedagem serve código executável: uma atualização maliciosa pode capturar segredos. Use apenas versão verificada e mantenha cópias offline.
+
+## Testes
+```bash
+node --test tests/*.test.mjs
+python3 tests/cli-flow.py
+python3 tests/integration.py
+```
+Os testes Python requerem pexpect; o terceiro também requer playwright e Chromium (CHROMIUM pode apontar para o executável). Teste web-flow usa DOM simulado; não substitui teste em navegador real. 
