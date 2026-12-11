@@ -15,6 +15,12 @@ def cli(mode,source,out):
     assert pw not in p.before
     p.close()
     assert p.exitstatus==0, (p.exitstatus,p.before)
+def wait_message(page,expected):
+    # Polling via CDP: wait_for_function usa eval(), bloqueado pela CSP da página.
+    for _ in range(200):
+        if page.text_content('#message')==expected: return
+        page.wait_for_timeout(50)
+    raise AssertionError(f"mensagem {expected!r} não chegou (atual: {page.text_content('#message')!r})")
 with tempfile.TemporaryDirectory() as d:
     d=Path(d);(d/'original').write_text(plain)
     cli('encrypt',d/'original',d/'cli-encrypted')
@@ -28,11 +34,11 @@ with tempfile.TemporaryDirectory() as d:
             page=browser.new_page(viewport={'width':360,'height':800})
             page.goto('http://127.0.0.1:8765/')
             page.click('#dec');page.fill('#source',(d/'cli-encrypted').read_text());page.fill('#password',pw);page.click('#run')
-            page.wait_for_function("document.querySelector('#message').textContent==='Concluído.'")
+            wait_message(page,'Concluído.')
             assert page.input_value('#result')==plain
             assert page.input_value('#password')==''
             page.click('#enc');page.fill('#source',plain);page.fill('#password',pw);page.fill('#confirm',pw);page.click('#run')
-            page.wait_for_function("document.querySelector('#message').textContent==='Concluído.'")
+            wait_message(page,'Concluído.')
             (d/'web-encrypted').write_text(page.input_value('#result'))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.click('#clear');assert page.input_value('#result')==''

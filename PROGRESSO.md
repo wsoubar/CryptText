@@ -6,7 +6,7 @@
 - [x] Testes unitários e fluxo de interface simulado: 8 aprovados
 - [x] Teste de terminal interativo e interoperabilidade com módulo compartilhado
 - [x] Documentação de uso e segurança
-- [ ] Teste em navegador real: Chromium instalado sem binário funcional no ambiente.
+- [x] Teste em navegador real: Chromium do Playwright (cache `~/.cache/ms-playwright`, via `CHROMIUM`) — PASS. Nota: `wait_for_function` do Playwright usa `eval()`, bloqueado pela CSP da página; o teste usa polling via `text_content` (CDP).
 - [ ] Validação em Galaxy S23 e Windows: não realizada.
 - [ ] Auditoria externa: não realizada.
 - [ ] Publicação GitHub Pages: não solicitada.
