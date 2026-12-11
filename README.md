@@ -2,6 +2,50 @@
 Criptografia local de textos para guardar em Google Keep, Drive ou outro repositório.
 Web estática (HTML/CSS/JavaScript) e CLI TypeScript (Node 24+), com módulo criptográfico compartilhado. Sem dependências de execução adicionais.
 
+## Pré-requisitos
+
+### Aplicação web — execução local
+- Navegador moderno com suporte à Web Crypto API (Chrome, Edge, Firefox ou equivalente).
+- Servidor HTTP estático local. O exemplo deste README utiliza Python 3, mas qualquer servidor estático equivalente pode ser utilizado.
+- Acesso por `http://localhost` (contexto seguro) ou HTTPS. A abertura direta por `file://` não é recomendada.
+- Não exige Node.js, backend, banco de dados, Docker ou bibliotecas adicionais.
+
+### Aplicação de terminal (CLI)
+- Node.js 24 ou superior, com suporte à execução nativa de TypeScript e à Web Crypto API.
+- Terminal interativo para informar a senha mestra sem eco.
+- Arquivo de entrada em UTF-8 e, quando informado, caminho de saída gravável cujo arquivo ainda não exista.
+- Não exige Python, navegador, npm install ou dependências adicionais.
+
+### Publicação no GitHub Pages
+- Repositório com GitHub Pages disponível e origem de publicação configurada para os arquivos estáticos da pasta `web/` (via workflow ou outra origem compatível).
+- HTTPS habilitado para uso da Web Crypto API.
+- Navegador moderno para acesso à aplicação.
+- Não exige Python, Node.js, servidor próprio, Docker ou banco de dados em produção.
+- A publicação e o domínio personalizado ainda não foram configurados.
+
+### Testes
+- Testes unitários e de interface simulada: Node.js 24+.
+- Testes da CLI: Python 3 e biblioteca `pexpect`, além do Node.js.
+- Testes de integração em navegador: Python 3, `pexpect`, `playwright`, Chromium funcional e Node.js.
+- A variável de ambiente `CHROMIUM` pode indicar o caminho do executável do navegador.
+
+Verificação do ambiente (Ubuntu):
+
+```bash
+node --version
+python3 --version
+```
+
+Instalação opcional das dependências de testes Python, em ambiente virtual:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pexpect playwright
+```
+
+Para o teste em navegador, instale também um Chromium funcional e configure `CHROMIUM` se ele não estiver em `/usr/bin/chromium`.
+
 ## Web
 Na raiz:
 ```bash
