@@ -48,6 +48,13 @@ with tempfile.TemporaryDirectory() as d:
             assert dp.evaluate('document.documentElement.scrollHeight <= innerHeight'),'desktop 1280x720 rola na vertical'
             a=dp.locator('#source').bounding_box();b=dp.locator('#result').bounding_box()
             assert b['x']>a['x'] and abs(b['y']-a['y'])<2,'desktop: origem/resultado não estão lado a lado'
+            dp.emulate_media(color_scheme='dark');assert dp.evaluate('getComputedStyle(document.documentElement).backgroundColor')=='rgb(0, 0, 0)','tema escuro não é preto'
+            dp.emulate_media(color_scheme='light');assert dp.evaluate('getComputedStyle(document.documentElement).backgroundColor')=='rgb(236, 236, 241)','tema claro não é cinza bem claro'
+            dp.emulate_media(color_scheme='dark');dp.click('#themeToggle')
+            assert dp.evaluate('document.documentElement.dataset.theme')=='light','botão não ativou tema claro'
+            assert dp.evaluate('getComputedStyle(document.documentElement).backgroundColor')=='rgb(236, 236, 241)','tema manual claro não prevaleceu sobre o sistema'
+            assert dp.evaluate("localStorage.getItem('crypttext-theme')")=='light','preferência de tema não foi salva'
+            dp.reload();assert dp.evaluate('getComputedStyle(document.documentElement).backgroundColor')=='rgb(236, 236, 241)','tema manual não persistiu após reload'
             dp.close()
             browser.close()
         cli('decrypt',d/'web-encrypted',d/'web-decrypted')

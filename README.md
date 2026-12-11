@@ -1,4 +1,4 @@
-# CryptText 0.1
+# Crypt:It 0.1
 Criptografia local de textos para guardar em Google Keep, Drive ou outro repositório.
 Web estática (HTML/CSS/JavaScript) e CLI TypeScript (Node 24+), com módulo criptográfico compartilhado. Sem dependências de execução adicionais.
 
@@ -52,7 +52,7 @@ Na raiz:
 python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 Abra http://localhost:8080. Funciona sem internet com os arquivos locais. Não abra index.html via file:// (módulos podem ser bloqueados).
-Para GitHub Pages, publique o conteúdo da pasta web, em HTTPS. Não há service worker nesta versão; a versão hospedada requer carregamento da página antes do uso. Não há chamadas de API, telemetria ou armazenamento local intencional.
+Para GitHub Pages, publique o conteúdo da pasta web, em HTTPS. Não há service worker nesta versão; a versão hospedada requer carregamento da página antes do uso. Não há chamadas de API nem telemetria; a única gravação local é a preferência de tema (claro/escuro) no localStorage. Nenhum texto ou senha é salvo.
 Digite o texto, a senha mestra e sua confirmação, clique em criptografar e copie o bloco inteiro para Keep. Para recuperar, selecione Descriptografar, cole o bloco e informe a senha.
 
 ## CLI

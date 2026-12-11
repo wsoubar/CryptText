@@ -1,4 +1,4 @@
-# CryptText — instruções para agentes
+# Crypt:It — instruções para agentes
 
 Criptografia local de textos (AES-256-GCM + PBKDF2-HMAC-SHA-256 via Web Crypto API). Dois frontends compartilham um único módulo criptográfico; sem backend, sem dependências, sem build.
 

@@ -1,4 +1,4 @@
-// CryptText v1: portable authenticated encryption, Web Crypto only.
+// Crypt:It v1: portable authenticated encryption, Web Crypto only.
 const PREFIX = 'CRYPT:v1:';
 const ITERATIONS = 600_000;
 const MAX = 48_000;
