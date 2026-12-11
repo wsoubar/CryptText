@@ -12,4 +12,4 @@
 - [x] Rebranding para Crypt:It (título, logo e docs; prefixo de formato e nomes de arquivo mantidos)
 - [ ] Validação em Galaxy S23 e Windows: não realizada.
 - [ ] Auditoria externa: não realizada.
-- [ ] Publicação GitHub Pages: não solicitada.
+- [x] Publicação GitHub Pages: site ativo em https://wsoubar.github.io/CryptText/ via workflow `.github/workflows/pages.yml`; exigiu tornar o repo público (plano gratuito não suporta Pages privado).
