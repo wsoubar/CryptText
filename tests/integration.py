@@ -37,14 +37,21 @@ with tempfile.TemporaryDirectory() as d:
             wait_message(page,'Concluído.')
             assert page.input_value('#result')==plain
             assert page.input_value('#password')==''
+            assert page.evaluate('document.documentElement.scrollHeight <= innerHeight'),'dec 360x800 rola na vertical'
             page.click('#enc');page.fill('#source',plain);page.fill('#password',pw);page.fill('#confirm',pw);page.click('#run')
             wait_message(page,'Concluído.')
             (d/'web-encrypted').write_text(page.input_value('#result'))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.evaluate('document.documentElement.scrollHeight <= innerHeight'),'enc 360x800 rola na vertical'
             page.click('#clear');assert page.input_value('#result')==''
+            dp=browser.new_page(viewport={'width':1280,'height':720});dp.goto('http://127.0.0.1:8765/')
+            assert dp.evaluate('document.documentElement.scrollHeight <= innerHeight'),'desktop 1280x720 rola na vertical'
+            a=dp.locator('#source').bounding_box();b=dp.locator('#result').bounding_box()
+            assert b['x']>a['x'] and abs(b['y']-a['y'])<2,'desktop: origem/resultado não estão lado a lado'
+            dp.close()
             browser.close()
         cli('decrypt',d/'web-encrypted',d/'web-decrypted')
         assert (d/'web-decrypted').read_text()==plain
-        print('PASS: CLI roundtrip, CLI → web, web → CLI, limpeza e viewport 360px.')
+        print('PASS: CLI roundtrip, CLI → web, web → CLI, limpeza, viewport 360px e ajuste à tela.')
     finally:
         server.terminate();server.wait()
