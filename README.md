@@ -53,7 +53,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 Abra http://localhost:8080. Funciona sem internet com os arquivos locais. Não abra index.html via file:// (módulos podem ser bloqueados).
 Para GitHub Pages, publique o conteúdo da pasta web, em HTTPS. Não há service worker nesta versão; a versão hospedada requer carregamento da página antes do uso. Não há chamadas de API nem telemetria; a única gravação local é a preferência de tema (claro/escuro) no localStorage. Nenhum texto ou senha é salvo.
-Digite o texto, a senha mestra e sua confirmação, clique em criptografar e copie o bloco inteiro para Keep. Para recuperar, selecione Descriptografar, cole o bloco e informe a senha.
+Digite o texto, a senha mestra e sua confirmação, clique em criptografar e copie o bloco inteiro para Keep. Para recuperar, selecione Descriptografar, cole o bloco e informe a senha. O ícone de olho ao lado dos campos de senha mostra/oculta o digitado e volta a ocultar ao concluir ou limpar. O ícone de sol/lua no cabeçalho alterna o tema claro/escuro: sem escolha manual, o tema segue o sistema operacional; a escolha manual é lembrada neste navegador. A página se ajusta à tela sem rolagem (uma coluna no celular; origem e resultado lado a lado em telas largas).
 
 ## CLI
 ```bash
@@ -69,6 +69,7 @@ CRYPT:v1:<Base64(salt || nonce || ciphertext || tag)>
 - PBKDF2-HMAC-SHA-256: 600.000 iterações, chave de 256 bits.
 - AES-256-GCM: tag de autenticação de 128 bits, AAD ASCII CRYPT:v1:.
 - Parâmetros fixos associados à versão v1; não serão alterados em futuras versões do formato.
+- O nome de exibição do app é Crypt:It, mas o prefixo `CRYPT:v1:` é o identificador do formato: blocos gerados continuam válidos independentemente da marca.
 - Senha UTF-8, sensível a maiúsculas e espaços, sem normalização Unicode; nenhuma chave é persistida.
 - O Base64 é apenas transporte, não criptografia.
 - A senha precisa de 12 caracteres no mínimo, mas recomenda-se seis ou mais palavras escolhidas de forma realmente aleatória. Uma senha fraca continua vulnerável a tentativas offline.

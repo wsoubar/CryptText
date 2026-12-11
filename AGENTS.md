@@ -6,6 +6,7 @@ Criptografia local de textos (AES-256-GCM + PBKDF2-HMAC-SHA-256 via Web Crypto A
 
 - `web/crypto.mjs` — módulo criptográfico compartilhado (exporta `encrypt`/`decrypt`). **É importado pela web (`web/app.mjs`) e pela CLI (`cli/crypttext.ts`).** Alterações aqui afetam os dois.
 - `web/index.html`, `web/app.mjs`, `web/style.css` — UI estática.
+- `web/style.css` usa variáveis CSS com dois temas: escuro (preto/azul) é o padrão em `:root`; claro (cinza/roxo) entra via `@media (prefers-color-scheme: light)`. A escolha manual grava `data-theme` em `<html>` (vence a media query pela especificidade) e persiste em `localStorage['crypttext-theme']` — a única escrita local do app. Ao mudar uma cor, altere nos três lugares.
 - `cli/crypttext.ts` — CLI em TypeScript executada nativamente pelo Node 24+ (sem `tsc`, sem typecheck, sem `package.json`). Não há `npm install` neste repo.
 
 ## Comandos
@@ -37,6 +38,8 @@ Pré-requisitos de teste: Node 24+ para tudo; `pexpect` (pip) para os dois teste
 ## Notas
 
 - `tests/web-flow.test.mjs` usa DOM simulado: valida o fluxo da UI, mas **não** substitui o teste em navegador real (`integration.py`), que também verifica interoperabilidade CLI ↔ web nos dois sentidos.
-- O teste de integração em navegador está pendente no ambiente atual (Chromium sem binário funcional) — ver `PROGRESSO.md`.
+- O teste de integração em navegador roda com o Chromium do cache do Playwright via `CHROMIUM` (ver `PROGRESSO.md`), incluindo asserções de ajuste à tela e de tema (escuro/claro/manual persistido).
 - Código propositalmente mínimo/seco (uma linha por função em vários arquivos). Mantenha o estilo ao editar; comentários são raros e só onde há razão de segurança.
 - Documentação de uso e ameaças (o que o app não protege: área de transferência, extensões, hospedagem comprometida) está em `README.md` — não duplique aqui.
+- Layout "caber na tela" depende de altura **definida**: `main{height:100dvh}` é o que permite aos textareas `flex:1` encolherem; trocar para `min-height` quebra o ajuste (coberto pelo `integration.py`). Grade de duas colunas em `≥760px`; modo compacto em alturas `≤740px`.
+- Marca de exibição é **Crypt:It**; nomes de arquivo/diretório antigos (`cli/crypttext.ts`, pasta do repo) foram mantidos de propósito. Não confundir marca com o prefixo de formato `CRYPT:v1:`.

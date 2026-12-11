@@ -7,6 +7,9 @@
 - [x] Teste de terminal interativo e interoperabilidade com módulo compartilhado
 - [x] Documentação de uso e segurança
 - [x] Teste em navegador real: Chromium do Playwright (cache `~/.cache/ms-playwright`, via `CHROMIUM`) — PASS. Nota: `wait_for_function` do Playwright usa `eval()`, bloqueado pela CSP da página; o teste usa polling via `text_content` (CDP).
+- [x] Tema claro/escuro (automático pelo sistema + botão manual persistido) e botão de mostrar/ocultar senha
+- [x] Layout sem rolagem: coluna fluida no mobile, duas colunas no desktop
+- [x] Rebranding para Crypt:It (título, logo e docs; prefixo de formato e nomes de arquivo mantidos)
 - [ ] Validação em Galaxy S23 e Windows: não realizada.
 - [ ] Auditoria externa: não realizada.
 - [ ] Publicação GitHub Pages: não solicitada.
