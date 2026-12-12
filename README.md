@@ -21,7 +21,7 @@ Web estática (HTML/CSS/JavaScript) e CLI TypeScript (Node 24+), com módulo cri
 - HTTPS habilitado para uso da Web Crypto API.
 - Navegador moderno para acesso à aplicação.
 - Não exige Python, Node.js, servidor próprio, Docker ou banco de dados em produção.
-- Publicação ativa via GitHub Actions (`.github/workflows/pages.yml`) em https://crypt-it.wsoubar.com.br/ (também acessível em https://wsoubar.github.io/crypt-it/) — cada push na `main` atualiza o site. No plano gratuito, o Pages exige repositório público.
+- Publicação ativa via GitHub Actions (`.github/workflows/pages.yml`) em https://crypt-it.wsoubar.com.br/ (também acessível em https://wsoubar.github.io/crypt-it/) — cada push na `main` publica o site após a aprovação dos testes unitários, de interface simulada e da CLI. No plano gratuito, o Pages exige repositório público.
 
 ### Testes
 - Testes unitários e de interface simulada: Node.js 24+.
@@ -61,9 +61,11 @@ node cli/crypttext.ts --help
 node cli/crypttext.ts encrypt original.txt cifrado.txt
 node cli/crypttext.ts decrypt cifrado.txt recuperado.txt
 ```
-A senha é pedida interativamente, sem eco. Não é aceita como argumento. O arquivo de saída deve ser novo (não há sobrescrita); se omitido, o resultado é escrito em stdout. Cuidado: arquivos de entrada/saída em texto claro, terminal, área de transferência, backups e histórico podem deixar dados expostos. Não usar em máquinas não confiáveis. Limite de 48.000 bytes UTF-8 por texto, além de eventuais limites do serviço de notas. Node 24 executa TypeScript nativamente; esta versão não inclui verificação estática de tipos.
+A senha é pedida interativamente, sem eco. Não é aceita como argumento. O arquivo de saída deve ser novo (não há sobrescrita); se omitido, o resultado é escrito em stdout. Cuidado: arquivos de entrada/saída em texto claro, terminal, área de transferência, backups e histórico podem deixar dados expostos. Não usar em máquinas não confiáveis. Node 24 executa TypeScript nativamente; esta versão não inclui verificação estática de tipos.
 
 ## Formato v1
+O limite por texto original é de 48.000 bytes em UTF-8, tanto na web quanto na CLI. O serviço de notas pode impor seu próprio limite ao bloco cifrado.
+
 CRYPT:v1:<Base64(salt || nonce || ciphertext || tag)>
 - Salt aleatório: 16 bytes; nonce aleatório: 12 bytes.
 - PBKDF2-HMAC-SHA-256: 600.000 iterações, chave de 256 bits.
@@ -85,4 +87,8 @@ node --test tests/*.test.mjs
 python3 tests/cli-flow.py
 python3 tests/integration.py
 ```
-Os testes Python requerem pexpect; o terceiro também requer playwright e Chromium (CHROMIUM pode apontar para o executável). Teste web-flow usa DOM simulado; não substitui teste em navegador real. 
+Os testes Python requerem pexpect; o terceiro também requer playwright e Chromium (CHROMIUM pode apontar para o executável). Teste web-flow usa DOM simulado; não substitui teste em navegador real.
+
+## Licença
+
+[MIT](LICENSE).

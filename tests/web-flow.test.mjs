@@ -6,6 +6,17 @@ globalThis.document={getElementById(id){if(!nodes.has(id))nodes.set(id,{value:''
 await import('../web/app.mjs');
 const $=id=>document.getElementById(id);
 const pw='senha de teste aleatória 12345';
+test('clicar no modo ativo preserva a entrada',()=>{
+ for(const mode of ['enc','dec']){
+  $(mode).click();
+  $('source').value='rascunho de teste';
+  $('password').value=pw;
+  $(mode).click();
+  assert.equal($('source').value,'rascunho de teste');
+  assert.equal($('password').value,pw);
+ }
+ $('clear').click();
+});
 test('núcleo → interface → núcleo, confirmação e limpeza',async()=>{
  const plain='Olá 🔐\nTeste';
  $('dec').click();$('source').value=await encrypt(plain,pw);$('password').value=pw;await $('run').click();

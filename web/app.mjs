@@ -17,7 +17,7 @@ themeBtn.addEventListener('click',()=>applyTheme(effectiveTheme()==='light'?'dar
 globalThis.matchMedia?.('(prefers-color-scheme: light)')?.addEventListener?.('change',()=>{if(!document.documentElement?.dataset?.theme)syncThemeBtn();});
 function message(s,error=false){$('message').textContent=s;$('message').className=error?'error':'';}
 function clear(){for(const id of fields)$(id).value='';$('copy').disabled=true;message('');lockPass();}
-function select(m){if(busy)return;mode=m;clear();for(const id of ['enc','dec'])$(id).setAttribute('aria-pressed',String(id===m));$('confirmWrap').hidden=$('confirmLabel').hidden=m==='dec';$('sourceLabel').textContent=m==='enc'?'Texto original':'Bloco CRYPT';$('resultLabel').textContent=m==='enc'?'Resultado criptografado':'Texto original';$('run').textContent=m==='enc'?'Criptografar texto':'Descriptografar texto';}
+function select(m){if(busy||mode===m)return;mode=m;clear();for(const id of ['enc','dec'])$(id).setAttribute('aria-pressed',String(id===m));$('confirmWrap').hidden=$('confirmLabel').hidden=m==='dec';$('sourceLabel').textContent=m==='enc'?'Texto original':'Bloco CRYPT';$('resultLabel').textContent=m==='enc'?'Resultado criptografado':'Texto original';$('run').textContent=m==='enc'?'Criptografar texto':'Descriptografar texto';}
 for(const m of ['enc','dec'])$(m).addEventListener('click',()=>select(m));
 $('clear').addEventListener('click',()=>{if(!busy)clear();});
 $('run').addEventListener('click',async()=>{
