@@ -53,7 +53,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 Abra http://localhost:8080. Funciona sem internet com os arquivos locais. Não abra index.html via file:// (módulos podem ser bloqueados).
 Para GitHub Pages, publique o conteúdo da pasta web, em HTTPS. Não há service worker nesta versão; a versão hospedada requer carregamento da página antes do uso. Não há chamadas de API nem telemetria; a única gravação local é a preferência de tema (claro/escuro) no localStorage. Nenhum texto ou senha é salvo.
-Digite o texto, a senha mestra e sua confirmação, clique em criptografar e copie o bloco inteiro para Keep. Para recuperar, selecione Descriptografar, cole o bloco e informe a senha. O ícone de olho ao lado dos campos de senha mostra/oculta o digitado e volta a ocultar ao concluir ou limpar. O ícone de sol/lua no cabeçalho alterna o tema claro/escuro: sem escolha manual, o tema segue o sistema operacional; a escolha manual é lembrada neste navegador. A página se ajusta à tela sem rolagem (uma coluna no celular; origem e resultado lado a lado em telas largas).
+Digite o texto, a senha mestra e sua confirmação, clique em criptografar e copie o bloco inteiro para Keep. Para recuperar, selecione Descriptografar, cole o bloco e informe a senha. O ícone de olho ao lado dos campos de senha mostra/oculta o digitado e volta a ocultar ao concluir ou limpar. O ícone de sol/lua no cabeçalho alterna o tema claro/escuro: sem escolha manual, o tema segue o sistema operacional; a escolha manual é lembrada neste navegador. A página usa uma coluna no celular e mostra origem e resultado lado a lado em telas largas. Quando a altura disponível é insuficiente, a página rola para manter todos os controles acessíveis.
 
 ## CLI
 ```bash

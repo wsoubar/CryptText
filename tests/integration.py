@@ -21,6 +21,15 @@ def wait_message(page,expected):
         if page.text_content('#message')==expected: return
         page.wait_for_timeout(50)
     raise AssertionError(f"mensagem {expected!r} não chegou (atual: {page.text_content('#message')!r})")
+def check_layout(page):
+    assert page.evaluate("""() => {
+        const panel = document.querySelector('main > section').getBoundingClientRect();
+        const actions = document.querySelector('.actions').getBoundingClientRect();
+        const footer = document.querySelector('footer').getBoundingClientRect();
+        const about = document.querySelector('.about').getBoundingClientRect();
+        return actions.bottom <= panel.bottom && panel.bottom <= footer.top
+            && footer.bottom <= about.top && document.documentElement.scrollWidth <= innerWidth;
+    }"""), 'formulário, rodapé ou seção Sobre fora do lugar'
 with tempfile.TemporaryDirectory() as d:
     d=Path(d);(d/'original').write_text(plain)
     cli('encrypt',d/'original',d/'cli-encrypted')
@@ -44,6 +53,15 @@ with tempfile.TemporaryDirectory() as d:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert page.evaluate('document.documentElement.scrollHeight <= innerHeight'),'enc 360x800 rola na vertical'
             page.click('#clear');assert page.input_value('#result')==''
+            for height in (800, 684, 560):
+                page.set_viewport_size({'width':360,'height':height})
+                check_layout(page)
+                page.locator('.about summary').click()
+                check_layout(page)
+                page.locator('.about-body p').last.scroll_into_view_if_needed()
+                assert page.evaluate("document.querySelector('.about-body').getBoundingClientRect().bottom <= innerHeight")
+                page.locator('.about summary').click()
+                check_layout(page)
             dp=browser.new_page(viewport={'width':1280,'height':720});dp.goto('http://127.0.0.1:8765/')
             assert dp.evaluate('document.documentElement.scrollHeight <= innerHeight'),'desktop 1280x720 rola na vertical'
             a=dp.locator('#source').bounding_box();b=dp.locator('#result').bounding_box()
@@ -56,6 +74,7 @@ with tempfile.TemporaryDirectory() as d:
             assert dp.evaluate("localStorage.getItem('crypttext-theme')")=='light','preferência de tema não foi salva'
             dp.reload();assert dp.evaluate('getComputedStyle(document.documentElement).backgroundColor')=='rgb(236, 236, 241)','tema manual não persistiu após reload'
             dp.locator('details.about summary').click();assert 'localStorage' in dp.text_content('details.about'),'seção sobre/privacidade sem aviso de localStorage'
+            check_layout(dp)
             dp.close()
             browser.close()
         cli('decrypt',d/'web-encrypted',d/'web-decrypted')

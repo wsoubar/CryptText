@@ -8,9 +8,9 @@
 - [x] Documentação de uso e segurança
 - [x] Teste em navegador real: Chromium do Playwright (cache `~/.cache/ms-playwright`, via `CHROMIUM`) — PASS. Nota: `wait_for_function` do Playwright usa `eval()`, bloqueado pela CSP da página; o teste usa polling via `text_content` (CDP).
 - [x] Tema claro/escuro (automático pelo sistema + botão manual persistido) e botão de mostrar/ocultar senha
-- [x] Layout sem rolagem: coluna fluida no mobile, duas colunas no desktop
+- [x] Layout responsivo: coluna fluida no celular, duas colunas no desktop e rolagem quando faltar altura. Teste de regressão no Chromium com a seção Sobre aberta e fechada
 - [x] Rebranding para Crypt:It (título, logo e docs; prefixo de formato e nomes de arquivo mantidos)
 - [x] Seção "Sobre, privacidade e segurança" na página (details expansível): nenhum dado do usuário é guardado; localStorage só para o tema
-- [ ] Validação em Galaxy S23 e Windows: não realizada.
+- [ ] Validação da correção no Galaxy S23 e validação no Windows: pendentes. As capturas do S23 mostraram sobreposição no Firefox e no Chrome antes da correção.
 - [ ] Auditoria externa: não realizada.
 - [x] Publicação GitHub Pages: site ativo em https://crypt-it.wsoubar.com.br/ (domínio personalizado + HTTPS) e https://wsoubar.github.io/crypt-it/, via workflow `.github/workflows/pages.yml`; exigiu tornar o repo público (plano gratuito não suporta Pages privado).

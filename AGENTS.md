@@ -41,5 +41,5 @@ Pré-requisitos de teste: Node 24+ para tudo; `pexpect` (pip) para os dois teste
 - O teste de integração em navegador roda com o Chromium do cache do Playwright via `CHROMIUM` (ver `PROGRESSO.md`), incluindo asserções de ajuste à tela e de tema (escuro/claro/manual persistido).
 - Código propositalmente mínimo/seco (uma linha por função em vários arquivos). Mantenha o estilo ao editar; comentários são raros e só onde há razão de segurança.
 - Documentação de uso e ameaças (o que o app não protege: área de transferência, extensões, hospedagem comprometida) está em `README.md` — não duplique aqui.
-- Layout "caber na tela" depende de altura **definida**: `main{height:100dvh}` é o que permite aos textareas `flex:1` encolherem; trocar para `min-height` quebra o ajuste (coberto pelo `integration.py`). Grade de duas colunas em `≥760px`; modo compacto em alturas `≤740px`.
+- O layout usa `main{min-height:100dvh}` e preserva a altura mínima do formulário. Se faltar espaço ou a seção Sobre for expandida, a página pode rolar. O `integration.py` verifica o ajuste à tela e a ausência de sobreposição. Grade de duas colunas em `≥760px`; modo compacto em alturas `≤740px`.
 - Marca de exibição é **Crypt:It**; nomes de arquivo/diretório antigos (`cli/crypttext.ts`, pasta do repo) foram mantidos de propósito. Não confundir marca com o prefixo de formato `CRYPT:v1:`.
